@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali Eren Başar - Teknoloji & Girişimcilik</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Apple Zemin (Beyaz) */
+            --bg-gradient: linear-gradient(145deg, #fbfbfd 0%, #f5f5f7 100%);
+            
+            /* Sayfa Dışı Ana Metin (Koyu Gri) */
+            --text-dark: #1d1d1f;
+            
+            /* Siyah Kartların İçindeki Metinler (Açık Gri / Beyaz) */
+            --text-main: #ffffff;
+            --text-muted: #d2d2d7;
+            
+            /* Sayfa Dışı Muted Metin (Koyu Gri) */
+            --text-muted-dark: #6e6e73;
+            
+            /* Vurgular (Apple Silver / Beyaz) */
+            --accent: #ffffff;
+            --accent-light: rgba(255, 255, 255, 0.1);
+            
+            /* Siyah Kart Arkaplanı ve Kenarlıklar (Apple Dark Glass) */
+            --card-bg: rgba(29, 29, 31, 0.85);
+            --border: rgba(255, 255, 255, 0.15);
+            
+            --link-color: #a1a1a6;
+            --link-hover: #ffffff;
+            
+            /* Glow / Parlama Efekti */
+            --shadow-color: rgba(0, 0, 0, 0.25);
+            --inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-dark);
+            line-height: 1.7;
+            margin: 0;
+            padding: 3rem 1.2rem;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes marqueeStrong {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes pulseTrust {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.1); }
+            50% { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); }
+        }
+
+        .animate {
+            opacity: 0;
+            animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        nav {
+            display: flex;
+            gap: 1.1rem;
+            margin-bottom: 3.2rem;
+            flex-wrap: wrap;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 15px var(--shadow-color), var(--inner-glow);
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            margin-bottom: 3.4rem;
+            padding: 1.3rem;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 16px 40px var(--shadow-color), var(--inner-glow);
+            color: var(--text-main);
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 1.4rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .profile-img {
+            width: 196px;
+            height: 196px;
+            border-radius: 18px;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 22px 44px rgba(24, 24, 27, 0.18);
+        }
+
+        .profile-info { display: flex; flex-direction: column; gap: 0.35rem; }
+
+        .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.1rem;
+            font-weight: 600;
+            letter-spacing: -0.4px;
+        }
+
+        .location {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .location-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px var(--accent-light);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.35rem;
+            font-weight: 600;
+            margin: 0 0 0.8rem 0;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.03rem;
+            margin: 0;
+            font-weight: 400;
+            line-height: 1.72;
+            max-width: 100%;
+        }
+
+        .intro-highlight {
+            margin-top: 1rem;
+            padding: 1rem 1.1rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .intro-highlight p {
+            margin: 0;
+            font-size: 0.98rem;
+            line-height: 1.75;
+            color: var(--text-main);
+            font-weight: 400;
+        }
+
+        .intro-highlight p + p {
+            margin-top: 0.7rem;
+        }
+
+        section { margin-bottom: 3.4rem; }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.55rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        h2::after {
+            content: "";
+            flex-grow: 1;
+            height: 1px;
+            background-color: rgba(0, 0, 0, 0.1);
+            opacity: 1;
+        }
+
+        .mockup-marquee-wrap {
+            width: 100%;
+            overflow: hidden;
+            border-radius: 16px;
+            margin-bottom: 2.5rem;
+            position: relative;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 1.5rem 0;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 10px 30px var(--shadow-color), var(--inner-glow);
+        }
+
+        .mockup-marquee-wrap::before,
+        .mockup-marquee-wrap::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 80px;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .mockup-marquee-wrap::before {
+            left: 0;
+            background: linear-gradient(90deg, rgba(29, 29, 31, 0.95), rgba(29, 29, 31, 0));
+        }
+
+        .mockup-marquee-wrap::after {
+            right: 0;
+            background: linear-gradient(270deg, rgba(29, 29, 31, 0.95), rgba(29, 29, 31, 0));
+        }
+
+        @keyframes marqueeImages {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .mockup-track {
+            display: flex;
+            gap: 1.5rem;
+            width: max-content;
+            animation: marqueeImages 24s linear infinite;
+        }
+
+        .mockup-marquee-wrap:hover .mockup-track {
+            animation-play-state: paused;
+        }
+
+        .mockup-img {
+            height: 240px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px var(--shadow-color);
+            border: 1px solid rgba(24, 24, 27, 0.08);
+            object-fit: cover;
+            transition: transform 0.3s ease;
+            background: #ffffff;
+        }
+
+        .mockup-img:hover {
+            transform: scale(1.02);
+        }
+
+        .project-descriptions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .desc-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.5rem;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 10px 30px var(--shadow-color), var(--inner-glow);
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            color: var(--text-main);
+        }
+
+        .desc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .desc-header h3 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin: 0;
+            color: var(--text-main);
+        }
+
+        .status-dot {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .status-dot::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: #94a3b8;
+        }
+
+        .status-dot.active::before {
+            background-color: #10b981;
+        }
+
+        .desc-card p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+
+        .companies-wrap {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            overflow: hidden;
+            box-shadow: 0 10px 28px var(--shadow-color), var(--inner-glow);
+            position: relative;
+        }
+
+        .companies-wrap::before,
+        .companies-wrap::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 78px;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .companies-wrap::before {
+            left: 0;
+            background: linear-gradient(90deg, rgba(29, 29, 31, 0.95), rgba(29, 29, 31, 0));
+        }
+
+        .companies-wrap::after {
+            right: 0;
+            background: linear-gradient(270deg, rgba(29, 29, 31, 0.95), rgba(29, 29, 31, 0));
+        }
+
+        .companies-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeStrong 16s linear infinite;
+            will-change: transform;
+        }
+
+        .companies-wrap:hover .companies-track {
+            animation-play-state: paused;
+        }
+
+        .company-pill {
+            white-space: nowrap;
+            margin: 0.8rem 0.4rem;
+            padding: 0.45rem 0.95rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-main);
+            font-size: 0.87rem;
+            font-weight: 500;
+        }
+
+        .metric-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .metric-list li {
+            padding: 1.25rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            transition: padding-left 0.35s ease;
+        }
+
+        .metric-list li:hover { padding-left: 0.65rem; }
+        .metric-list li:first-child { padding-top: 0; }
+        .metric-list li:last-child { border-bottom: none; padding-bottom: 0; }
+
+        .metric-value {
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .metric-label {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        p {
+            color: inherit;
+            margin-bottom: 1rem;
+            font-size: 1.01rem;
+            line-height: 1.72;
+            font-weight: 300;
+        }
+
+        strong { color: var(--text-main); font-weight: 500; }
+
+        .text-link {
+            color: var(--text-main);
+            text-decoration: none;
+            border-bottom: 1px solid var(--text-muted);
+            padding-bottom: 2px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .text-link:hover {
+            border-bottom-color: var(--text-main);
+            color: var(--accent);
+        }
+
+        .contact-link {
+            display: inline-block;
+            margin-top: 0.8rem;
+            font-size: 1.08rem;
+        }
+
+        .contact-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-box {
+            padding: 1.2rem;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            color: var(--text-main);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 10px 30px var(--shadow-color), var(--inner-glow);
+            animation: pulseTrust 2.8s ease-in-out infinite;
+        }
+        
+        .contact-box p {
+            color: var(--text-muted);
+        }
+
+        .contact-box .text-link {
+            color: var(--text-main);
+            border-bottom-color: var(--text-muted);
+        }
+
+        .contact-box .text-link:hover {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .booking-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: #ffffff;
+            color: #1d1d1f;
+            text-decoration: none;
+            border-radius: 999px;
+            padding: 0.5rem 0.95rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+
+        .booking-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(255, 255, 255, 0.2);
+            background: #f5f5f7;
+            color: #1d1d1f;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: rgba(0, 0, 0, 0.1);
+            margin: 2.8rem 0;
+            opacity: 1;
+        }
+
+        @media (max-width: 760px) {
+            .profile-img {
+                width: 154px;
+                height: 154px;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .profile-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            h1 { font-size: 2rem; }
+            .subtitle { max-width: 100%; }
+        }
+
+        .trust-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-main);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .step-card {
+            padding: 1.5rem;
+            border-radius: 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            position: relative;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 10px 30px var(--shadow-color), var(--inner-glow);
+            transition: transform 0.3s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .step-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.05);
+            position: absolute;
+            top: 0.5rem;
+            right: 1.2rem;
+            line-height: 1;
+        }
+
+        .step-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: var(--text-main);
+        }
+
+        .step-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 0.85rem;
+            margin-top: 1rem;
+        }
+
+        .testimonial-card {
+            padding: 1.1rem;
+            border-radius: 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 10px 30px var(--shadow-color), var(--inner-glow);
+            transition: transform 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+            line-height: 1.5;
+        }
+
+        .testimonial-author {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .testimonial-author::before {
+            content: "";
+            width: 10px;
+            height: 2px;
+            background: var(--border);
+        }
+
+        footer {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted-dark);
+            padding-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        footer a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: var(--text-main);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="animate">
+            <a href="#girisimlerim">Girişimlerim</a>
+            <a href="#sirketler">Çalıştığımız Şirketler</a>
+            <a href="#performans">Performans</a>
+            <a href="#hikayem">Hakkımda</a>
+            <a href="#iletisim">İletişim</a>
+        </nav>
+
+        <header class="hero animate delay-1">
+            <div class="profile-header">
+                <!-- Fotoğrafı attığınız görselin dosya adıyla aynı tutuyoruz. Eğer farklı bir isimle kaydettiyseniz buradaki src kısmını güncelleyebilirsiniz. -->
+                <img src="./ali-eren-basar-foto.png" alt="Ali Eren Başar" class="profile-img">
+                <div class="profile-info">
+                    <div class="name">Ali Eren Başar</div>
+                    <div class="location">
+                        <span class="location-dot"></span> Türkiye / Antalya
+                    </div>
+                </div>
+            </div>
+            
+            <h1>Kalite odaklı ve şeffaf teknoloji sistemleri inşa ediyorum.</h1>
+            <p class="subtitle">Yeni nesil yapay zeka araçları geliştiren bir kurucu olarak, işletmelerin gerçek problemlerini çözen akıllı ve ölçeklenebilir sistemler kuruyorum.</p>
+            <div class="intro-highlight">
+                <p>Sadece fikir üretmiyor, ürünün stratejisinden geliştirilmesine ve büyümesine kadar tüm süreci yönetiyorum.</p>
+                <p>Amacım, size karmaşık teknoloji değil; işinizi hızlandıran, veriminizi artıran ve güvenle kullanabileceğiniz güçlü çözümler sunmak.</p>
+            </div>
+            <div class="trust-badges animate delay-2">
+                <span class="badge">Ortalama 2 Saat Yanıt Süresi</span>
+                <span class="badge">%100 Zamanında Teslimat</span>
+                <span class="badge">Şeffaf İletişim</span>
+            </div>
+        </header>
+
+        <section id="girisimlerim" class="animate delay-2">
+            <h2>Girişimlerim</h2>
+            
+            <!-- Sliding UI Mockups -->
+            <div class="mockup-marquee-wrap">
+                <div class="mockup-track">
+                    <img src="./ease-app.png" alt="EaSe Dashboard" class="mockup-img">
+                    <img src="./tvnoseon-app.png" alt="TVnoseon Analiz" class="mockup-img">
+                    <img src="./ease-app.png" alt="EaSe Panel" class="mockup-img" style="filter: hue-rotate(20deg) brightness(0.95);">
+                    <img src="./tvnoseon-app.png" alt="TVnoseon Rapor" class="mockup-img" style="filter: hue-rotate(-20deg) contrast(1.1);">
+                    <img src="./ease-app.png" alt="EaSe Dashboard" class="mockup-img">
+                    <img src="./tvnoseon-app.png" alt="TVnoseon Analiz" class="mockup-img">
+                    <img src="./ease-app.png" alt="EaSe Panel" class="mockup-img" style="filter: hue-rotate(20deg) brightness(0.95);">
+                    <img src="./tvnoseon-app.png" alt="TVnoseon Rapor" class="mockup-img" style="filter: hue-rotate(-20deg) contrast(1.1);">
+                </div>
+            </div>
+
+            <!-- Project Descriptions -->
+            <div class="project-descriptions">
+                <div class="desc-card">
+                    <div class="desc-header">
+                        <h3>EaSe</h3>
+                        <span class="status-dot">İnşa Ediliyor</span>
+                    </div>
+                    <p>İşletmelerin operasyonel süreçlerini otonom hale getiren, verimliliği ve kullanıcı deneyimini maksimize eden yeni nesil yapay zeka destekli altyapı platformudur. Arayüz tarafında kullanıcı dostu ve minimal bir deneyim sunar.</p>
+                </div>
+                <div class="desc-card">
+                    <div class="desc-header">
+                        <h3>TVnoseon</h3>
+                        <span class="status-dot active">Aktif Sürdürülebilir</span>
+                    </div>
+                    <p>Medya ve veri analitiğini birleştirerek karar alma mekanizmalarını dijitalleştiren, B2B alanda uzun vadeli değer üreten yenilikçi bir analiz sistemidir. Gelişmiş veri görselleştirme tabloları içerir.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="sirketler" class="animate delay-2">
+            <h2>Çalıştığımız şirketler</h2>
+            <div class="companies-wrap">
+                <div class="companies-track">
+                    <span class="company-pill">Microlot Coffee &amp; Roastery</span>
+                    <span class="company-pill">MEIANO Coffee</span>
+                    <span class="company-pill">The Goatz</span>
+                    <span class="company-pill">Güven Mum</span>
+                    <span class="company-pill">Cocos Candles</span>
+                    <span class="company-pill">Lalanka</span>
+                    <span class="company-pill">The Pheia</span>
+                    <span class="company-pill">Bebek Jewels</span>
+                    <span class="company-pill">Nephele Jewellery</span>
+                    <span class="company-pill">Ana Dyla</span>
+                    <span class="company-pill">Microlot Coffee &amp; Roastery</span>
+                    <span class="company-pill">MEIANO Coffee</span>
+                    <span class="company-pill">The Goatz</span>
+                    <span class="company-pill">Güven Mum</span>
+                    <span class="company-pill">Cocos Candles</span>
+                    <span class="company-pill">Lalanka</span>
+                    <span class="company-pill">The Pheia</span>
+                    <span class="company-pill">Bebek Jewels</span>
+                    <span class="company-pill">Nephele Jewellery</span>
+                    <span class="company-pill">Ana Dyla</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="performans" class="animate delay-4">
+            <h2>Sürdürülebilirlik ve Güven</h2>
+            <ul class="metric-list">
+                <li>
+                    <span class="metric-value">Şeffaf Gelir / Gider Yönetimi</span>
+                    <span class="metric-label">Tüm projelerde sürdürülebilir nakit akışı ve %100 şeffaf, ölçülebilir büyüme modeli.</span>
+                </li>
+                <li>
+                    <span class="metric-value">Nitelikli Kullanıcı Ağı</span>
+                    <span class="metric-label">Sayısal kalabalıktan ziyade, geliştirilen sistemlerle doğru kişiye doğru çözümü ulaştırma prensibi.</span>
+                </li>
+                <li>
+                    <span class="metric-value">Erken Yaşta Başlayan Deneyim</span>
+                    <span class="metric-label">15 yaşından bugüne; sahadaki operasyon deneyiminden dijital ürün geliştirmeye uzanan ticari geçmiş.</span>
+                </li>
+            </ul>
+        </section>
+
+        <section id="prensip" class="animate delay-4">
+            <h2>Çalışma Prensibi</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Analiz & Planlama</div>
+                    <p class="step-desc">İhtiyacınızı net olarak anlar, sürprizlere yer bırakmayan gerçekçi bir yol haritası çıkarırım.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Şeffaf Geliştirme</div>
+                    <p class="step-desc">Her aşamada projenin neresinde olduğumuzu bilirsiniz. Süreç boyunca %100 şeffaflıkla ilerleriz.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Disiplinli Teslimat</div>
+                    <p class="step-desc">Verilen sözlere sadık kalır, projeyi eksiksiz ve tam zamanında yüksek kaliteyle teslim ederim.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="referanslar" class="animate delay-4">
+            <h2>Ne Dediler?</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">"İstediğimiz tasarımı hızla yayına aldı. Revizelerde hiç yormadı, iletişimi çok iyi."</div>
+                    <div class="testimonial-author">E-Ticaret Markası</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">"Sürecin her aşamasında şeffaftı, ne sorsak anında yanıt aldık. Zamanından önce teslim etti."</div>
+                    <div class="testimonial-author">Startup Kurucusu</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">"Uygulama tıkır tıkır çalışıyor. İşini severek yaptığı çok belli, inanılmaz güven veriyor."</div>
+                    <div class="testimonial-author">Ajans Yöneticisi</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">"Karmaşık sistemi o kadar sade hale getirdi ki kullanımı çok kolaylaştı. Teşekkürler."</div>
+                    <div class="testimonial-author">Proje Yöneticisi</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">"En başından teslimata kadar profesyonellik hakimdi. Gözünüz kapalı çalışabilirsiniz."</div>
+                    <div class="testimonial-author">B2B Müşterisi</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">"Teknik bilgisi harika, gece gündüz destek oldu. Herkese gönül rahatlığıyla öneririm."</div>
+                    <div class="testimonial-author">Bireysel Girişimci</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="hikayem" class="animate delay-4">
+            <h2>Hikayem</h2>
+            <p>15 yaşında girişimciliğe adım attım. Aile evinde 2. el eşya satışıyla başlayan bu yolculuk, zamanla kendi giyim markamı kurmaya kadar uzandı. Henüz gençtim ama bir şeyleri sıfırdan inşa etme isteği hep içimdeydi.</p>
+            <p>Zamanla hem olgunlaştım hem de gerçek ilgi alanımı buldum: <strong>teknoloji.</strong></p>
+            <p>Küçük otomasyonlarla başlayan merak, bugün insanların günlük hayatına dokunan ürünler ve sistemler inşa etmeye dönüştü. İş yapış şeklimde her zaman şeffaflığı, kaliteyi ve karşımdaki kişiye/kullanıcıya verdiğim güveni temel aldım.</p>
+            <p>Kur, ölç, iyileştir — tekrarla.</p>
+        </section>
+
+        <hr class="animate delay-4">
+
+        <section id="iletisim" class="animate delay-4">
+            <h2>İletişim</h2>
+            <div class="contact-box">
+                <p>İş birliği, tanışma veya sorularınız için bana doğrudan ulaşabilirsiniz:</p>
+                <div class="contact-actions">
+                    <a href="mailto:basaralieren@gmail.com" class="text-link contact-link" data-track="contact_email">@basaralieren.com</a>
+                    <a href="https://www.linkedin.com/in/ali-eren-ba%C5%9Far-0453383b4/" class="text-link contact-link" target="_blank" rel="noopener noreferrer" data-track="contact_linkedin">LinkedIn</a>
+                    <a href="https://web.whatsapp.com/" class="text-link contact-link" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                    <a href="https://www.instagram.com/benalierenbasar?utm_source=qr&igsh=enptMmg0bm5xbWMy" class="text-link contact-link" target="_blank" rel="noopener noreferrer" data-track="contact_instagram">Instagram</a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="animate delay-4">
+            <span>© 2026 Ali Eren Başar. Tüm Hakları Saklıdır.</span>
+            <a href="#kvkk-gizlilik">KVKK & Gizlilik Politikası</a>
+        </footer>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const SUPABASE_URL = "https://pzbatbbvehujaezqlkjk.supabase.co";
+        const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB6YmF0YmJ2ZWh1amFlenFsa2prIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA2Mjg4MjgsImV4cCI6MjA4NjIwNDgyOH0.vucAnr2ikfdgumiHIo3bjqDEOUsAg-F83NPgfqCfyos";
+        const EVENTS_TABLE = "landing_events";
+
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        async function trackEvent(eventType, metadata = {}) {
+            try {
+                await supabaseClient.from(EVENTS_TABLE).insert({
+                    event_type: eventType,
+                    page_path: window.location.pathname,
+                    referrer: document.referrer || null,
+                    user_agent: navigator.userAgent,
+                    metadata
+                });
+            } catch (_error) {
+                // Tracking failures should never block page usage.
+            }
+        }
+
+        window.addEventListener("load", () => {
+            trackEvent("page_view", { title: document.title });
+        });
+
+        document.querySelectorAll("[data-track]").forEach((el) => {
+            el.addEventListener("click", () => {
+                trackEvent(el.getAttribute("data-track"), { href: el.getAttribute("href") });
+            });
+        });
+    </script>
+</body>
+</html>
