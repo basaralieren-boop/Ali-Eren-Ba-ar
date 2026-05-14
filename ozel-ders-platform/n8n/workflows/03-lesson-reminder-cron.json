@@ -1,0 +1,115 @@
+{
+  "name": "03 - Ders hatırlatma (Schedule → App → WhatsApp)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 3
+            }
+          ]
+        }
+      },
+      "id": "a7b8c9d0-e1f2-4345-a678-9abcdef01234",
+      "name": "Her 3 saatte",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [260, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{$env.APP_BASE_URL}}/api/cron/lessons-today",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.CRON_SECRET}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b8c9d0e1-f2a3-4456-b789-abcdef012345",
+      "name": "Yaklaşan dersleri çek",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const lessons = $json.lessons ?? [];\nreturn lessons.map((l) => {\n  const msg = [\n    'Hatırlatma: yaklaşan ders.',\n    `Öğrenci: ${l.studentName ?? ''}`,\n    `Konu: ${l.topic ?? ''}`,\n    `Zaman: ${l.scheduledAt ?? ''}`,\n  ].join('\\n');\n  return { json: { ...l, text: msg } };\n});"
+      },
+      "id": "c9d0e1f2-a3b4-4567-c89a-bcdef0123456",
+      "name": "Her ders için mesaj",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [780, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{$env.WHATSAPP_PHONE_NUMBER_ID}}/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [{ "name": "Content-Type", "value": "application/json" }]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"to\": \"{{$json.parentWhatsapp}}\",\n  \"type\": \"text\",\n  \"text\": { \"preview_url\": false, \"body\": \"{{$json.text}}\" }\n}"
+      },
+      "id": "e1f2a3b4-c5d6-4789-eabc-def012345678",
+      "name": "WhatsApp Cloud API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1040, 300],
+      "notesInFlow": true,
+      "notes": "APP_BASE_URL ve CRON_SECRET ortam değişkenlerini uygulama ile aynı yapın."
+    }
+  ],
+  "connections": {
+    "Her 3 saatte": {
+      "main": [
+        [
+          {
+            "node": "Yaklaşan dersleri çek",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Yaklaşan dersleri çek": {
+      "main": [
+        [
+          {
+            "node": "Her ders için mesaj",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Her ders için mesaj": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp Cloud API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": { "executionOrder": "v1" },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-05-14T00:00:00.000Z",
+  "versionId": "00000000-0000-0000-0000-000000000003"
+}

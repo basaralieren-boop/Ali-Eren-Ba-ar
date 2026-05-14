@@ -1,0 +1,80 @@
+{
+  "name": "04 - Ders sonrası rapor → veli",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ozel-ders-lesson-report",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "f2a3b4c5-d6e7-4890-fbcd-ef0123456789",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [260, 300],
+      "webhookId": "ozel-ders-lesson-report"
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $json.body ?? $json;\nconst msg = [\n  'Ders tamamlandı.',\n  `Öğrenci: ${b.studentName ?? ''}`,\n  `Konu: ${b.topic ?? ''}`,\n  '',\n  'Rapor:',\n  `${b.reportSummary ?? ''}`,\n  '',\n  `Ödev: ${b.homeworkTitle ?? ''}`,\n].join('\\n');\nreturn [{ json: { text: msg, ...b } }];"
+      },
+      "id": "a3b4c5d6-e7f8-4901-acde-f01234567890",
+      "name": "Mesaj üret",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [520, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{$env.WHATSAPP_PHONE_NUMBER_ID}}/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [{ "name": "Content-Type", "value": "application/json" }]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"to\": \"{{$json.parentWhatsapp}}\",\n  \"type\": \"text\",\n  \"text\": { \"preview_url\": false, \"body\": \"{{$json.text}}\" }\n}"
+      },
+      "id": "b4c5d6e7-f8a9-4012-bdef-012345678901",
+      "name": "WhatsApp Cloud API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [780, 300],
+      "notesInFlow": true,
+      "notes": "Uygulama ders tamamlanınca `N8N_WEBHOOK_LESSON_REPORT` adresine POST atar."
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Mesaj üret",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mesaj üret": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp Cloud API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": { "executionOrder": "v1" },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-05-14T00:00:00.000Z",
+  "versionId": "00000000-0000-0000-0000-000000000004"
+}
